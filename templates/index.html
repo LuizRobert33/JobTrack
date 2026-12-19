@@ -1,197 +1,93 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JobTrack — Acompanhamento de Candidaturas</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="logo">JT</span>
-      <div>
-        <h1>JobTrack</h1>
-        <small>Acompanhamento de Candidaturas (TXT)</small>
-      </div>
-    </div>
-
-    <nav class="tabs">
-      <button class="tab active" data-tab="dashboard">Dashboard</button>
-      <button class="tab" data-tab="lista">Minhas Candidaturas</button>
-      <button class="tab" data-tab="kanban">Kanban</button>
-      <button class="tab" data-tab="pendentes">Pendentes <span id="badge-pendentes" class="badge">0</span></button>
-      <button class="tab" data-tab="config">Configurações</button>
+    <h1>JobTrack</h1>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="dashboard" role="tab">Dashboard</button>
+      <button class="tab" data-tab="tabela" role="tab">Minhas candidaturas</button>
+      <button class="tab" data-tab="kanban" role="tab">Kanban</button>
+      <button class="tab" data-tab="pendencias" role="tab">Pendências <span id="badge" class="badge" hidden>0</span></button>
+      <button class="tab" data-tab="config" role="tab">Configurações</button>
     </nav>
-
-    <button id="btn-nova" class="btn primary">+ Nova Candidatura</button>
+    <button class="btn primary" id="btn-nova">Nova candidatura</button>
   </header>
 
-  <main class="container">
-    <!-- DASHBOARD -->
-    <section id="tab-dashboard" class="tab-panel active">
-      <div class="cards-grid">
-        <div class="card">
-          <span class="label">Total de Candidaturas</span>
-          <strong id="m-total">0</strong>
-        </div>
-        <div class="card">
-          <span class="label">Entrevistas</span>
-          <strong id="m-entrevistas">0</strong>
-        </div>
-        <div class="card">
-          <span class="label">Aprovados / Reprovados</span>
-          <strong id="m-aprov-reprov">0 / 0</strong>
-        </div>
-        <div class="card">
-          <span class="label">Taxa de Resposta</span>
-          <strong id="m-taxa-resposta">0%</strong>
-          <small id="m-com-resposta">0 retornos</small>
-        </div>
-        <div class="card">
-          <span class="label">Taxa de Aprovação</span>
-          <strong id="m-taxa-aprovacao">0%</strong>
-        </div>
-        <div class="card">
-          <span class="label">Salário Médio Informado</span>
-          <strong id="m-salario-medio">R$ 0,00</strong>
-        </div>
-      </div>
-
-      <div class="charts-grid">
-        <div class="panel">
-          <h3>Distribuição por Status</h3>
-          <div id="grafico-status" class="bars"></div>
-        </div>
-        <div class="panel">
-          <h3>Candidaturas por Plataforma</h3>
-          <div id="grafico-plataforma" class="bars"></div>
-        </div>
+  <main>
+    <section id="tab-dashboard" class="panel">
+      <div class="cards" id="cards"></div>
+      <div class="grid2">
+        <div class="box"><h2>Candidaturas por status</h2><div id="bars-status"></div></div>
+        <div class="box"><h2>Candidaturas por plataforma</h2><div id="bars-plataforma"></div></div>
       </div>
     </section>
 
-    <!-- LISTA -->
-    <section id="tab-lista" class="tab-panel">
-      <div class="toolbar">
-        <input id="filtro-busca" type="text" placeholder="Buscar por vaga, empresa ou plataforma..." />
-        <select id="filtro-status">
-          <option value="">Todos os status</option>
-          <option>Candidatado</option>
-          <option>Em análise</option>
-          <option>Entrevista</option>
-          <option>Aprovado</option>
-          <option>Reprovado</option>
-          <option>Sem retorno</option>
+    <section id="tab-tabela" class="panel" hidden>
+      <div class="filters">
+        <input type="search" id="busca" placeholder="Buscar por vaga, empresa ou plataforma">
+        <select id="filtro-status"><option value="">Todos os status</option>
+          {% for s in status_validos %}<option>{{ s }}</option>{% endfor %}
         </select>
       </div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Vaga</th>
-              <th>Empresa</th>
-              <th>Plataforma</th>
-              <th>Data</th>
-              <th>Salário</th>
-              <th>Status</th>
-              <th>Ações</th>
-            </tr>
-          </thead>
-          <tbody id="tbody-candidaturas"></tbody>
+          <thead><tr><th>Vaga</th><th>Empresa</th><th>Plataforma</th><th>Data</th><th>Salário</th><th>Status</th><th></th></tr></thead>
+          <tbody id="tbody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- KANBAN -->
-    <section id="tab-kanban" class="tab-panel">
-      <div id="kanban-board" class="kanban-board"></div>
+    <section id="tab-kanban" class="panel" hidden><div class="kanban" id="kanban"></div></section>
+
+    <section id="tab-pendencias" class="panel" hidden>
+      <p class="hint" id="pend-hint"></p>
+      <div id="pend-lista"></div>
     </section>
 
-    <!-- PENDENTES -->
-    <section id="tab-pendentes" class="tab-panel">
-      <div class="panel">
-        <h3>Acompanhamentos Pendentes (Prazo: <span id="lbl-prazo">10</span> dias)</h3>
-        <p class="muted">Candidaturas sem resposta há mais tempo que o prazo configurado. O status nunca muda automaticamente — você decide quando encerrar como "Sem retorno".</p>
-        <div id="lista-pendentes" class="pendentes-grid"></div>
-      </div>
-    </section>
-
-    <!-- CONFIG -->
-    <section id="tab-config" class="tab-panel">
-      <div class="panel config-panel">
-        <h3>Configurações</h3>
-        <label for="input-prazo">Prazo de alerta para candidaturas sem resposta (dias):</label>
-        <div class="inline-form">
-          <input id="input-prazo" type="number" min="1" value="10" />
-          <button id="btn-salvar-config" class="btn primary">Salvar</button>
-        </div>
-        <p id="msg-config" class="muted"></p>
+    <section id="tab-config" class="panel" hidden>
+      <div class="box narrow">
+        <h2>Prazo de alerta</h2>
+        <p class="hint">Candidaturas em Candidatado ou Em análise sem movimentação por este número de dias aparecem em Pendências.</p>
+        <label>Prazo em dias <input type="number" id="prazo" min="1" step="1"></label>
+        <button class="btn primary" id="btn-prazo">Salvar prazo</button>
       </div>
     </section>
   </main>
 
-  <!-- MODAL CADASTRO / EDIÇÃO -->
-  <div id="modal" class="modal hidden">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="modal-titulo">Nova Candidatura</h2>
-        <button id="btn-fechar-modal" class="icon-btn">&times;</button>
+  <div class="overlay" id="modal" hidden>
+    <form class="modal" id="form" novalidate>
+      <h2 id="modal-titulo">Nova candidatura</h2>
+      <div class="fields">
+        <label class="full">Vaga *<input name="vaga" required></label>
+        <label>Empresa<input name="empresa"></label>
+        <label>Plataforma<input name="plataforma" list="plataformas" placeholder="Gupy, LinkedIn..."></label>
+        <datalist id="plataformas"><option>Gupy</option><option>LinkedIn</option><option>Indeed</option><option>Catho</option><option>Site da empresa</option></datalist>
+        <label>Data<input type="date" name="data"></label>
+        <label>Salário<input type="number" name="salario" min="0" step="any"></label>
+        <label class="full">Link<input type="url" name="link" placeholder="https://"></label>
+        <label>Status *<select name="status">{% for s in status_validos %}<option>{{ s }}</option>{% endfor %}</select></label>
+        <label id="lbl-transicao">Observação da mudança de status<input name="obs_transicao"></label>
+        <label class="full">Observações<textarea name="obs" rows="2"></textarea></label>
       </div>
-      <form id="form-candidatura">
-        <input type="hidden" id="campo-id" />
-        <label>Nome completo da vaga *
-          <input type="text" id="campo-vaga" required />
-        </label>
-        <div class="row-2">
-          <label>Empresa (opcional)
-            <input type="text" id="campo-empresa" />
-          </label>
-          <label>Plataforma
-            <input type="text" id="campo-plataforma" placeholder="LinkedIn, Gupy, Indeed..." />
-          </label>
-        </div>
-        <div class="row-2">
-          <label>Data da candidatura
-            <input type="date" id="campo-data" />
-          </label>
-          <label>Salário (opcional)
-            <input type="text" id="campo-salario" placeholder="Ex.: 2500" />
-          </label>
-        </div>
-        <div class="row-2">
-          <label>Situação / Status *
-            <select id="campo-status" required>
-              <option>Candidatado</option>
-              <option>Em análise</option>
-              <option>Entrevista</option>
-              <option>Aprovado</option>
-              <option>Reprovado</option>
-              <option>Sem retorno</option>
-            </select>
-          </label>
-          <label>Link da vaga (opcional)
-            <input type="url" id="campo-link" placeholder="https://..." />
-          </label>
-        </div>
-        <label>Observações (opcional)
-          <textarea id="campo-obs" rows="3"></textarea>
-        </label>
-        <label id="wrap-obs-status" class="hidden">Observação sobre a mudança de status (opcional)
-          <input type="text" id="campo-obs-status" placeholder="Ex.: Convite recebido por e-mail" />
-        </label>
-        <div id="bloco-historico" class="hidden">
-          <h4>Histórico de Status</h4>
-          <ul id="lista-historico" class="historico-list"></ul>
-        </div>
-        <div class="modal-actions">
-          <button type="button" id="btn-cancelar" class="btn">Cancelar</button>
-          <button type="submit" class="btn primary">Salvar</button>
-        </div>
-      </form>
-    </div>
+      <div id="historico-box" hidden><h3>Histórico</h3><ul id="historico"></ul></div>
+      <p class="erro" id="erro" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="btn danger" id="btn-excluir" hidden>Excluir</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="btn primary">Salvar</button>
+      </div>
+    </form>
   </div>
 
+  <div class="toast" id="toast" hidden></div>
+  <script>window.STATUS = {{ status_validos | tojson }};</script>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
