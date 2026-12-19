@@ -1,0 +1,11 @@
+===
+ID: 1
+Vaga: Suporte Técnico Unimed
+Empresa: Unimed
+Plataforma: Solides
+Data: 2026-12-07
+Salario:
+Link: https://vagas.solides.com.br/vaga/963817
+Status: Reprovado
+Obs:
+Historico: 2026-12-19 18:03 | None -> Reprovado | Cadastro inicial
