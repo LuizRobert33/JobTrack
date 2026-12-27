@@ -9,3 +9,14 @@ Link: https://vagas.solides.com.br/vaga/963817
 Status: Reprovado
 Obs:
 Historico: 2026-12-19 18:03 | None -> Reprovado | Cadastro inicial
+===
+ID: 2
+Vaga: Estágio em Suporte V360
+Empresa: V360
+Plataforma: Site da empresa
+Data: 2026-12-27
+Salario:
+Link:
+Status: Em análise
+Obs: Foi feito na Inhire
+Historico: 2026-12-27 20:22 | None -> Em análise | Cadastro inicial

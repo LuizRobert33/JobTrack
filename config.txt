@@ -1,1 +1,1 @@
-prazo_dias: 10
+prazo_dias: 20
