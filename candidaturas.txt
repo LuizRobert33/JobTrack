@@ -53,3 +53,103 @@ Link:
 Status: Candidatado
 Obs: Foi feito uma candidatura pelo WhatsApp
 Historico: 2026-12-29 18:44 | None -> Candidatado | Cadastro inicial
+===
+ID: 6
+Vaga: Estagiário em Desenvolvimento Web/Mobile
+Empresa: ASC Solutions
+Plataforma: Indeed
+Data: 2026-12-31
+Salario:
+Link:
+Status: Candidatado
+Obs:
+Historico: 2026-12-31 20:45 | None -> Candidatado | Cadastro inicial
+===
+ID: 7
+Vaga: Estágio em IA (Automações e Agentes)
+Empresa: Líber
+Plataforma: Site da empresa
+Data: 2026-12-31
+Salario:
+Link:
+Status: Candidatado
+Obs:
+Historico: 2026-12-31 20:48 | None -> Candidatado | Cadastro inicial
+===
+ID: 8
+Vaga: Analista de Redes Júnior
+Empresa: Sicredi
+Plataforma: Gupy
+Data: 2026-12-31
+Salario:
+Link:
+Status: Reprovado
+Obs:
+Historico: 2026-12-31 20:48 | None -> Candidatado | Cadastro inicial
+Historico: 2026-12-31 20:49 | Candidatado -> Reprovado |
+===
+ID: 9
+Vaga: Analista SOC Júnior
+Empresa: Stefanini Cyber
+Plataforma: Gupy
+Data: 2026-12-31
+Salario:
+Link:
+Status: Candidatado
+Obs:
+Historico: 2026-12-31 20:50 | None -> Candidatado | Cadastro inicial
+===
+ID: 10
+Vaga: Analista DevOps Júnior
+Empresa: Vetta Tecnologia
+Plataforma: Gupy
+Data: 2026-12-31
+Salario:
+Link:
+Status: Candidatado
+Obs:
+Historico: 2026-12-31 20:51 | None -> Candidatado | Cadastro inicial
+===
+ID: 11
+Vaga: Estagiário(a) — Agentes de IA
+Empresa: MJV Innovation
+Plataforma: Indeed
+Data: 2026-12-31
+Salario:
+Link:
+Status: Candidatado
+Obs:
+Historico: 2026-12-31 20:54 | None -> Candidatado | Cadastro inicial
+===
+ID: 12
+Vaga: Analista de TI Júnior — Foco em Segurança
+Empresa: Vertigo Tecnologia
+Plataforma: Indeed
+Data: 2026-12-31
+Salario:
+Link:
+Status: Candidatado
+Obs:
+Historico: 2026-12-31 20:58 | None -> Candidatado | Cadastro inicial
+===
+ID: 13
+Vaga: Estágio em Infraestrutura
+Empresa: WAE Tecnologia
+Plataforma: Indeed
+Data: 2026-12-31
+Salario:
+Link:
+Status: Candidatado
+Obs:
+Historico: 2026-12-31 20:59 | None -> Candidatado | Cadastro inicial
+===
+ID: 14
+Vaga: Pessoa Desenvolvedora de IA/RPA
+Empresa: BIP Brasil
+Plataforma: Gupy
+Data: 2026-12-31
+Salario:
+Link:
+Status: Candidatado
+Obs:
+Historico: 2026-12-31 21:00 | None -> Candidatado | Cadastro inicial
